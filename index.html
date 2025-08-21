@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Vampire Survivors MVP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hud" role="banner">
+    <div class="hud-left">
+      <div class="stat">
+        <span class="label">HP</span>
+        <div class="bar" aria-label="生命值">
+          <div id="hp-bar" class="bar-fill" style="width: 100%"></div>
+        </div>
+        <span id="hp-text" class="value">100/100</span>
+      </div>
+      <div class="stat">
+        <span class="label">EXP</span>
+        <div class="bar" aria-label="经验值">
+          <div id="exp-bar" class="bar-fill exp" style="width: 0%"></div>
+        </div>
+        <span id="level-text" class="value">Lv. 1</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="pill" id="timer">00:00</div>
+      <div class="pill" id="kills">Kills 0</div>
+      <button id="pauseBtn" class="pill btn" aria-label="暂停/继续">暂停</button>
+      <button id="soundBtn" class="pill btn" aria-label="音效开关" title="音效开关">🔊</button>
+    </div>
+  </header>
+
+  <main class="main" role="main">
+    <canvas id="game" aria-label="游戏画布" role="img"></canvas>
+
+    <!-- 轻量提示 -->
+    <div class="hint" aria-live="polite">
+      WASD/方向键移动，鼠标/触摸按住以朝指针方向移动；自动攻击；P 暂停；底部增益栏显示已获得的技能与强化
+    </div>
+
+    <!-- 升级面板 -->
+    <div id="levelUpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="levelUpTitle">
+      <div class="modal-card">
+        <h2 id="levelUpTitle">选择一个升级</h2>
+        <div id="upgradeList" class="upgrade-list"></div>
+      </div>
+    </div>
+
+    <!-- 结算面板 -->
+    <div id="gameOverModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+      <div class="modal-card">
+        <h2 id="gameOverTitle">游戏结束</h2>
+        <p id="resultText">存活时间 00:00 · 击败 0 敌人 · 等级 1</p>
+        <div class="row gap">
+          <button id="restartBtn" class="btn primary">重新开始</button>
+          <button id="shareBtn" class="btn">分享战绩</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部增益栏 -->
+  <footer id="buffBar" class="buffbar" aria-label="本局增益" role="contentinfo"></footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
